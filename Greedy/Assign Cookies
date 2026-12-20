@@ -1,0 +1,46 @@
+// Assign cookies ---> LC-455
+
+// VS code solutions
+#include<bits\stdc++.h>
+using namespace std;
+int findContentChildren(vector<int>& g,vector<int>& s){
+    sort(g.begin(),g.end());
+    sort(s.begin(),s.end());
+    int i=0; // children pointer
+    int j=0; // cookies pointer
+    while(i < g.size() && j < s.size()){
+        if(g[i] <= s[j]){
+            i++; // children satisfied
+            j++; // cookies satisfied
+        }
+        else{
+            j++; // cookie to small
+        }
+    }
+    return i;
+}
+int main(){
+    vector<int> g = {1,2,3};
+    vector<int> s = {1,1,2,3};
+    cout<<findContentChildren(g,s);
+    return 0;
+
+}
+
+
+// Leetcode solution
+
+class Solution {
+public:
+    int findContentChildren(vector<int>& g, vector<int>& s) {
+      int i=0,j=0;
+      sort(g.begin(),g.end());
+      sort(s.begin(),s.end());
+    while(i < g.size() && j < s.size()){
+        if(g[i] <= s[j]) i++;
+        j++;
+    }
+    return i;
+        
+    }
+};
