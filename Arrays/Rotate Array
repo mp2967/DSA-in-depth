@@ -1,0 +1,93 @@
+// Rotate array in VS CODE
+
+
+#include<iostream>
+#include<vector>
+using namespace std;
+void print(vector<int> & arr){
+    for(int ele : arr){
+        cout<<ele<<" ";
+    }
+    cout<<endl;
+}
+void reverse(vector<int>& arr,int i,int j){
+    while(i < j){
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+        i++;
+        j--;
+    }
+}
+void rotate(vector<int> & arr,int k){
+    int n = arr.size();
+    if(n == 0) return;
+    k = k % n;
+    // Reverse the whole array
+    reverse(arr,0,n-1);
+    // Reverse the kth part of the array
+    reverse(arr,0,k-1);
+    // Reverse (n - k) part of the array
+    reverse(arr,k,n-1);
+   
+
+}
+int main(){
+  vector<int> arr = {1,2,3,4,5};
+  cout<<"Original array is :";
+  print(arr);
+  cout<<"Rotate array is : ";
+  rotate(arr,3);
+  print(arr);
+
+
+}
+
+
+// LC - 189 Rotate array by k
+void reverse(vector<int>& arr, int i,int j){
+    while(i<j){
+        swap(arr[i],arr[j]);
+        i++;
+        j--;
+    }
+}
+    void rotate(vector<int>& arr, int k) {
+        int n = arr.size();
+        k = k%n;
+        reverse(arr,0,n-1);
+        reverse(arr,0,k-1);
+        reverse(arr,k,n-1);
+         
+        }
+
+
+// GFG Rotate array by one
+
+   void reverse(vector<int>& arr,int i,int j){
+        while(i<j){
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+            i++;
+            j--;
+            
+        }
+        
+    }
+    void rotate(vector<int> &arr) {
+        // code here
+        int n = arr.size();
+        int k = 1;
+        k = k%n;
+        // First Reverse the whole array
+        reverse(arr,0,n-1);
+        // Reverse kth part
+        reverse(arr,0,k-1);
+        // reverse(n-k) part
+        reverse(arr,k,n-1);
+        
+        
+     
+    }
+};
