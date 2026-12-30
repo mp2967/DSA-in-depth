@@ -16,3 +16,39 @@ int main(){
     return 0;
    
 }
+
+
+// method-01 just simple using unordered_map
+
+  bool containsDuplicate(vector<int>& nums) {
+        unordered_set<int> st;
+        for(int ele : nums){
+            if(st.find(ele) != st.end()) return true;
+            st.insert(ele);
+        }
+        return false;
+
+
+// method-02 check the size ----> if size are nt equal then true because if size equal no duplicate elements are present.
+
+  bool containsDuplicate(vector<int>& nums) {
+        unordered_set<int> st;
+        for(int ele : nums){
+            st.insert(ele);
+        }
+        return st.size() != nums.size();
+
+
+// method-03 using unordeed_map if freq>1 true besides false
+
+   bool containsDuplicate(vector<int>& nums) {
+      unordered_map<int,int> mp;
+      for(int ele : nums){
+        mp[ele]++;
+      }
+      for(auto p : mp){
+        if(p.second > 1) return true;
+      }
+        return false;
+    }
+
