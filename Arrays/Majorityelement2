@@ -1,0 +1,44 @@
+// in majority 2 find element which appear more than n/3 times (n = arr.ize())
+
+#include<bits/stdc++.h>
+using namespace std;
+int main(){
+    vector<int> arr = {1,2,1,3};
+    vector<int> ans;
+    int n = arr.size();
+    unordered_map<int,int> mp;
+    for(int ele : arr){
+        mp[ele]++;
+    }
+    for(auto p : mp){
+        if(p.second > n/3){
+            ans.push_back(p.first);
+            
+        }
+    }
+  for(int ele : ans){
+    cout<<ele<<" ";
+    return 0;
+  }
+}
+
+
+//LC-229
+
+vector<int> majorityElement(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> ans;
+        unordered_map<int,int> mp;
+        for(int ele : nums){
+            mp[ele]++;
+        }
+        for(auto p : mp){
+            int key = p.first;
+            int freq = p.second;
+            if(p.second > n/3){
+                ans.push_back(p.first);
+            }
+        }
+        return ans;
+        
+    }
