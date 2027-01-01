@@ -1,0 +1,64 @@
+// max subarray sum ----------> Bruteforce approach (T.C = O(n*n*n))  here i use 3 variable i,j,k if you take 2 variable i,j thhen T.C = O(n*n)
+
+#include<iostream>
+#include<vector>
+#include<climits>
+using namespace std;
+int main(){
+    vector<int> arr = {1,2,3,4};
+    int n = arr.size();
+    int maxSum = INT_MIN;
+    for(int i=0;i<n;i++){
+        for(int j=i;j<n;j++){
+            int sum = 0;
+            for(int k = i;k<=j;k++){
+                sum += arr[k];
+            }
+            maxSum = max(sum,maxSum);
+            
+        }
+    }
+    cout<<"Maximum sub array sum is : "<<maxSum;
+
+}
+
+// optimized solution ------> Kadanes algorithm . By Kadanes algorithm we solve the problem using O(1) T.C
+
+#include<iostream>
+#include<vector>
+#include<climits>
+using namespace std;
+int main(){
+    vector<int> arr = {1,2,3,4,5};
+    int n = arr.size();
+    int maxSum = INT_MIN;
+          int sum = 0;
+    for(int ele : arr){
+        sum += ele;
+        maxSum = max(sum,maxSum);
+        if(sum < 0){
+            sum = 0;
+        }
+    }
+    cout<<"Maximum subarray sum is : "<<maxSum;
+
+}
+
+
+// L.C - 53
+
+ int maxSubArray(vector<int>& nums) {
+        // Using Kadanes algorithm -----> T.C = O(n)
+        int n = nums.size();
+        int maxSum = INT_MIN,sum = 0;
+        for(int ele : nums){
+            sum += ele;
+            maxSum = max(maxSum,sum);
+            if(sum < 0){
+                sum = 0;
+            }
+
+        }
+        return maxSum;
+        
+    }
