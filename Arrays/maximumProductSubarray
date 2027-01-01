@@ -1,0 +1,35 @@
+// Brute force solution  ---> vs code
+// maximum product in the subarray
+
+#include<bits/stdc++.h>
+using namespace std;
+int main(){
+    vector<int> arr = {1,2,3,-6,5};
+    int n = arr.size();
+    int maxProduct = INT_MIN;
+    for(int i=0;i<n;i++){
+        int product = 1;
+        for(int j=i;j<n;j++){
+            product *= arr[j];
+            maxProduct = max(product,maxProduct);
+           
+        }
+    }
+     cout<<maxProduct;
+}
+
+//LC - 152
+
+   int maxProduct(vector<int>& nums) {
+      int n = nums.size();
+      int maxProduct = INT_MIN;
+      for(int i=0;i<n;i++){
+        int product = 1;
+        for(int j=i;j<n;j++){
+            product *= nums[j];
+            maxProduct = max(product,maxProduct);
+        }
+      }
+      return maxProduct;;
+        
+    }
